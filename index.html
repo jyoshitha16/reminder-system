@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Health Reminder System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-300">
+
+    <header class="sticky top-0 z-50 glass shadow-sm px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <i data-lucide="heart-pulse" class="text-emerald-500 w-8 h-8"></i>
+            <span class="font-bold text-xl tracking-tight bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent dark:from-emerald-400 dark:to-cyan-400">
+                Smart Health
+            </span>
+        </div>
+        <div class="flex items-center space-x-4">
+            <button onclick="triggerToast('System Alert', 'All custom health tracking monitors are running successfully!')" class="text-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-3 py-1.5 rounded-full font-medium hover:opacity-90 transition flex items-center gap-1">
+                <i data-lucide="bell" class="w-3.5 h-3.5 animate-bounce"></i> Test Toast Alert
+            </button>
+            <button onclick="toggleDarkMode()" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition" aria-label="Toggle Theme">
+                <i id="theme-icon" data-lucide="moon" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </header>
+
+    <section class="max-w-7xl mx-auto px-6 pt-16 pb-12 grid lg:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6">
+            <span class="text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-3 py-1 rounded-full">
+                Project: Health & Hygiene Awareness
+            </span>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none">
+                Smart Health <br>
+                <span class="bg-gradient-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent">Reminder System</span>
+            </h1>
+            <p class="text-lg text-slate-600 dark:text-slate-400 max-w-lg">
+                Your personal digital companion designed to establish structural wellness routines, micro-hygiene tasks, and vital language assistance for critical care settings.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-4">
+                <a href="#dashboard" class="px-6 py-3 bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-600 hover:to-cyan-600 text-white font-medium rounded-xl shadow-md shadow-emerald-500/20 transform hover:-translate-y-0.5 transition flex items-center gap-2">
+                    Open Dashboard <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="#translator" class="px-6 py-3 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-medium rounded-xl transition flex items-center gap-2">
+                    Translation Hub
+                </a>
+            </div>
+        </div>
+        
+        <div class="flex justify-center relative">
+            <div class="absolute -inset-1 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 blur-2xl opacity-20 dark:opacity-30"></div>
+            <div class="relative bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-xl max-w-md border border-slate-100 dark:border-slate-700 w-full space-y-4">
+                <div class="flex justify-between items-center border-b pb-3 dark:border-slate-700">
+                    <span class="font-bold flex items-center gap-2 text-sm"><i data-lucide="activity" class="text-cyan-500 w-4 h-4"></i> Quick Stats Overview</span>
+                    <span class="h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex justify-between text-xs text-slate-500"><span>Daily Target Completed</span><span class="font-bold text-emerald-500">75%</span></div>
+                    <div class="w-full bg-slate-100 dark:bg-slate-700 h-2.5 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-emerald-500 to-cyan-500 h-full w-[75%] rounded-full"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-lg text-center"><p class="text-xs text-slate-400">Water logged</p><p class="text-lg font-bold text-cyan-500">1.2L</p></div>
+                        <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-lg text-center"><p class="text-xs text-slate-400">Hand Washes</p><p class="text-lg font-bold text-emerald-500">5 / 8</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-6 py-12 space-y-24">
+
+        <section id="translator" class="scroll-mt-24 space-y-6">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+                <h2 class="text-2xl font-bold flex items-center gap-2"><i data-lucide="languages" class="text-indigo-500"></i> Multilingual Health Assistant</h2>
+                <p class="text-sm text-slate-500">Instantly translate critical diagnostic instructions and safety protocol rules into Telugu for local clarity.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 space-y-4">
+                    <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300">Select Common Health Presets</label>
+                    <div class="space-y-2 max-h-[320px] overflow-y-auto pr-1">
+                        <button onclick="applyPreset('Drink 8 glasses of water daily')" class="w-full text-left text-xs p-3 rounded-xl border border-slate-100 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition block truncate">💧 Drink 8 glasses of water daily</button>
+                        <button onclick="applyPreset('Wash your hands with soap for 20 seconds')" class="w-full text-left text-xs p-3 rounded-xl border border-slate-100 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition block truncate">🧼 Wash hands with soap (20s)</button>
+                        <button onclick="applyPreset('Take this medicine after food')" class="w-full text-left text-xs p-3 rounded-xl border border-slate-100 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition block truncate">💊 Take this medicine after food</button>
+                        <button onclick="applyPreset('Take this medicine before food')" class="w-full text-left text-xs p-3 rounded-xl border border-slate-100 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition block truncate">💊 Take this medicine before food</button>
+                        <button onclick="applyPreset('Clean your hands regularly')" class="w-full text-left text-xs p-3 rounded-xl border border-slate-100 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition block truncate">✨ Clean your hands regularly</button>
+                        <button onclick="applyPreset('Do not touch your eyes, nose, or mouth')" class="w-full text-left text-xs p-3 rounded-xl border border-slate-100 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition block truncate">🚫 Do not touch eyes, nose, mouth</button>
+                        <button onclick="applyPreset('Wear a mask in crowded spaces')" class="w-full text-left text-xs p-3 rounded-xl border border-slate-100 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition block truncate">😷 Wear a mask in crowded spaces</button>
+                        <button onclick="applyPreset('Consult a doctor if fever increases')" class="w-full text-left text-xs p-3 rounded-xl border border-slate-100 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition block truncate">🩺 Consult doctor if fever increases</button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 grid md:grid-cols-2 gap-4">
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">English Input</span>
+                                <span class="text-xs px-2 py-0.5 bg-slate-100 dark:bg-slate-700 rounded text-slate-600 dark:text-slate-300">Source</span>
+                            </div>
+                            <textarea id="english-input" oninput="translateText()" class="w-full h-40 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-4 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none transition" placeholder="Type health instructions here or select from left presets..."></textarea>
+                        </div>
+                        <div class="pt-4 flex justify-end">
+                            <button onclick="clearTranslator()" class="text-xs font-medium text-slate-400 hover:text-slate-600 transition">Clear text</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-indigo-500/5 to-purple-500/5 bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200/60 dark:border-slate-700 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-xs font-bold text-indigo-500 uppercase tracking-wider">Telugu Translation</span>
+                                <span class="text-xs px-2 py-0.5 bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 rounded font-medium">తెలుగు</span>
+                            </div>
+                            <div id="telugu-output" class="w-full h-40 bg-slate-50/50 dark:bg-slate-900/50 border border-dashed border-slate-200 dark:border-slate-700 rounded-xl p-4 text-base font-medium text-slate-700 dark:text-slate-200 overflow-y-auto selection:bg-indigo-200">
+                                పైన టెక్స్ట్ టైప్ చేయండి లేదా ప్రీసెట్‌ని ఎంచుకోండి...
+                            </div>
+                        </div>
+                        <div class="pt-4 flex justify-end">
+                            <button onclick="copyTranslation()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg text-xs transition flex items-center gap-1.5 shadow-sm">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Translation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboard" class="scroll-mt-24 space-y-6">
+            <div class="flex flex-wrap justify-between items-end border-b border-slate-200 dark:border-slate-800 pb-4 gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold flex items-center gap-2"><i data-lucide="layout-dashboard" class="text-emerald-500"></i> Interactive Monitors & Reminders</h2>
+                    <p class="text-sm text-slate-500">Configure parameters, activate background checks, and test active event alert prompts.</p>
+                </div>
+                <button onclick="toggleModal(true)" class="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-slate-200 text-white dark:text-slate-900 font-medium rounded-xl text-sm transition flex items-center gap-2 shadow-sm">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i> Create Custom Monitor
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col justify-between space-y-4">
+                    <div class="flex justify-between items-start">
+                        <div class="p-3 bg-cyan-50 dark:bg-cyan-950 rounded-xl text-cyan-600 dark:text-cyan-400"><i data-lucide="droplet"></i></div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked onchange="toggleCardAlert(this, 'Hydration Intake Monitor')" class="sr-only peer">
+                            <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-slate-600 peer-checked:bg-emerald-500"></div>
+                        </label>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg">Water Intake</h3>
+                        <p class="text-xs text-slate-400 mb-3">Goal interval: Every 2 Hours</p>
+                        <div class="flex justify-between items-center text-sm font-semibold mb-1"><span id="water-progress-text">1.2 Liters / 3.0L</span><span class="text-xs text-slate-400" id="water-percent">40%</span></div>
+                        <div class="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden mb-3">
+                            <div id="water-bar" class="bg-cyan-500 h-full transition-all duration-500" style="width: 40%"></div>
+                        </div>
+                    </div>
+                    <button onclick="drinkWater()" class="w-full py-2 bg-cyan-50 hover:bg-cyan-100 dark:bg-cyan-950/40 dark:hover:bg-cyan-950 text-cyan-600 dark:text-cyan-400 font-semibold rounded-xl text-xs transition flex items-center justify-center gap-1">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Log 250ml Water
+                    </button>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col justify-between space-y-4">
+                    <div class="flex justify-between items-start">
+                        <div class="p-3 bg-red-50 dark:bg-red-950 rounded-xl text-red-500 dark:text-red-400"><i data-lucide="pill"></i></div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked onchange="toggleCardAlert(this, 'Medical Prescription Reminder')" class="sr-only peer">
+                            <div class="w-9 h-5 bg-slate-200 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+                        </label>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg">Medicine Tracker</h3>
+                        <div class="mt-2 space-y-1.5">
+                            <div class="flex justify-between items-center bg-slate-50 dark:bg-slate-900 p-2 rounded-lg border border-slate-100 dark:border-slate-800">
+                                <div class="text-xs"><p class="font-semibold text-slate-700 dark:text-slate-300">Vitamin D3 Capsule</p><p class="text-[10px] text-slate-400">After Breakfast</p></div>
+                                <span class="text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 px-1.5 py-0.5 rounded">09:00 AM</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-slate-50 dark:bg-slate-900 p-2 rounded-lg border border-slate-100 dark:border-slate-800">
+                                <div class="text-xs"><p class="font-semibold text-slate-700 dark:text-slate-300">Metformin 500mg</p><p class="text-[10px] text-slate-400">Post Lunch</p></div>
+                                <span class="text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 px-1.5 py-0.5 rounded">02:30 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="triggerToast('Medical Prescriptions', 'Daily morning dose verified as marked logged!')" class="w-full py-2 bg-red-50 hover:bg-red-100 dark:bg-red-950/40 dark:hover:bg-red-950 text-red-500 dark:text-red-400 font-semibold rounded-xl text-xs transition">
+                        Verify Intake Status
+                    </button>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col justify-between space-y-4">
+                    <div class="flex justify-between items-start">
+                        <div class="p-3 bg-emerald-50 dark:bg-emerald-950 rounded-xl text-emerald-600 dark:text-emerald-400"><i data-lucide="sparkles"></i></div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked onchange="toggleCardAlert(this, 'Hygiene Handwashing Checklist')" class="sr-only peer">
+                            <div class="w-9 h-5 bg-slate-200 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+                        </label>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg">Handwashing Hygiene</h3>
+                        <p class="text-xs text-slate-400 mb-2">WHO guidelines standard execution</p>
+                        <div class="bg-slate-50 dark:bg-slate-900 rounded-xl p-3 text-center border border-slate-100 dark:border-slate-800">
+                            <span id="handwash-timer" class="text-2xl font-black font-mono tracking-wider text-slate-700 dark:text-slate-200">20s</span>
+                            <p id="handwash-status" class="text-[10px] text-slate-400 mt-1 uppercase tracking-widest font-semibold">Ready to sanitize</p>
+                        </div>
+                    </div>
+                    <button id="handwash-btn" onclick="startHandwashCountdown()" class="w-full py-2 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:hover:bg-emerald-950 text-emerald-600 dark:text-emerald-400 font-semibold rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="timer" class="w-3.5 h-3.5"></i> Trigger Wash Counter
+                    </button>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col justify-between space-y-4">
+                    <div class="flex justify-between items-start">
+                        <div class="p-3 bg-amber-50 dark:bg-amber-950 rounded-xl text-amber-600 dark:text-amber-400"><i data-lucide="eye"></i></div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked onchange="toggleCardAlert(this, 'Visual Strain Prevention Engine')" class="sr-only peer">
+                            <div class="w-9 h-5 bg-slate-200 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+                        </label>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg">Screen Break Engine</h3>
+                        <p class="text-xs text-slate-400 mb-2">Integrated 20-20-20 Rule configuration</p>
+                        <div class="p-2.5 bg-amber-50/50 dark:bg-amber-950/20 text-amber-800 dark:text-amber-300 rounded-xl text-xs border border-amber-200/40 space-y-1">
+                            <p class="font-medium">• Every 20 minutes look away.</p>
+                            <p class="font-medium">• Target focused objects 20ft away.</p>
+                            <p class="font-medium">• Blink eyes rapidly for 20 seconds.</p>
+                        </div>
+                    </div>
+                    <button onclick="triggerToast('20-20-20 Ocular Alert', 'Time to stretch! Look away from screens for 20 seconds.')" class="w-full py-2 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-950 text-amber-600 dark:text-amber-400 font-semibold rounded-xl text-xs transition">
+                        Simulate Break Trigger
+                    </button>
+                </div>
+            </div>
+
+            <div id="custom-cards-container" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 empty:hidden">
+                </div>
+        </section>
+
+        <section id="awareness" class="space-y-6">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+                <h2 class="text-2xl font-bold flex items-center gap-2"><i data-lucide="book-open" class="text-cyan-500"></i> Health Education & Awareness Hub</h2>
+                <p class="text-sm text-slate-500">Essential standard operating wellness guidelines offered in parallel English and Telugu versions.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 overflow-hidden shadow-sm flex flex-col justify-between">
+                    <div class="p-6 space-y-4">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-cyan-950 text-cyan-500 flex items-center justify-center font-bold text-lg">01</div>
+                        <div class="space-y-2">
+                            <span class="text-[10px] uppercase font-bold text-cyan-500 bg-cyan-50 dark:bg-cyan-950 px-2 py-0.5 rounded">Hydration Science</span>
+                            <h3 class="font-bold text-lg text-slate-800 dark:text-slate-100">The Power of Hydration</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed">Drinking sufficient water keeps your joints lubricated, coordinates memory cognition, prevents infections, and pumps nutrients effectively through cellular systems.</p>
+                        </div>
+                        <div class="pt-4 border-t border-dashed border-slate-100 dark:border-slate-700 space-y-1">
+                            <span class="text-[10px] font-bold text-indigo-500 uppercase">తెలుగు అనువాదం</span>
+                            <h4 class="font-semibold text-sm text-slate-700 dark:text-slate-200">హైడ్రేషన్ యొక్క శక్తి</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">తగినంత నీరు త్రాగడం వల్ల మీ కీళ్ళు ఆరోగ్యంగా ఉంటాయి, జ్ఞాపకశక్తి మెరుగుపడుతుంది, ఇన్‌ఫెక్షన్లు రాకుండా ఉంటాయి మరియు కణాలకు పోషకాలు అందుతాయి.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 overflow-hidden shadow-sm flex flex-col justify-between">
+                    <div class="p-6 space-y-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-500 flex items-center justify-center font-bold text-lg">02</div>
+                        <div class="space-y-2">
+                            <span class="text-[10px] uppercase font-bold text-emerald-500 bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 rounded">Hygiene Standards</span>
+                            <h3 class="font-bold text-lg text-slate-800 dark:text-slate-100">Proper Handwashing (WHO)</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed">Scrub palms, thumbs, structural cracks, back surfaces, and fingernails using liquid surfactant for at least twenty complete seconds to successfully neutralize transmission microbes.</p>
+                        </div>
+                        <div class="pt-4 border-t border-dashed border-slate-100 dark:border-slate-700 space-y-1">
+                            <span class="text-[10px] font-bold text-indigo-500 uppercase">తెలుగు అనువాదం</span>
+                            <h4 class="font-semibold text-sm text-slate-700 dark:text-slate-200">చేతులు కడుక్కోవడం (WHO ప్రమాణాలు)</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">బ్యాక్టీరియా మరియు వైరస్‌లను పూర్తిగా నిర్మూలించడానికి కనీసం ఇరవై సెకన్ల పాటు సబ్బుతో అరచేతులు, వేళ్లు మరియు గోళ్లను రుద్ది కడగాలి.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 overflow-hidden shadow-sm flex flex-col justify-between">
+                    <div class="p-6 space-y-4">
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-500 flex items-center justify-center font-bold text-lg">03</div>
+                        <div class="space-y-2">
+                            <span class="text-[10px] uppercase font-bold text-amber-500 bg-amber-50 dark:bg-amber-950 px-2 py-0.5 rounded">Circadian Wellness</span>
+                            <h3 class="font-bold text-lg text-slate-800 dark:text-slate-100">Consistent Sleep Schedules</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed">Structuring a reliable metabolic clock window optimizes hormonal recovery pathways, drives structural cellular repair, and balances neuro-mental capacity metrics daily.</p>
+                        </div>
+                        <div class="pt-4 border-t border-dashed border-slate-100 dark:border-slate-700 space-y-1">
+                            <span class="text-[10px] font-bold text-indigo-500 uppercase">తెలుగు అనువాదం</span>
+                            <h4 class="font-semibold text-sm text-slate-700 dark:text-slate-200">క్రమబద్ధమైన నిద్ర వేళలు</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">నిరంతరాయంగా ఒకే సమయానికి నిద్రపోవడం హార్మోన్ల సమతుల్యతను కాపాడుతుంది, కణాల పునరుద్ధరణకు తోడ్పడుతుంది మరియు మానసిక ఉల్లాసాన్ని ఇస్తుంది.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast-wrapper" class="fixed bottom-5 right-5 z-[100] space-y-3 pointer-events-none max-w-sm w-full"></div>
+
+    <div id="modal-backdrop" class="fixed inset-0 z-[120] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden transition-opacity duration-300 opacity-0">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-700 space-y-4 transform scale-95 transition-transform duration-300">
+            <div class="flex justify-between items-center border-b pb-3 dark:border-slate-700">
+                <h3 class="font-bold text-lg flex items-center gap-2"><i data-lucide="bell-ring" class="text-emerald-500 w-5 h-5"></i> Create New Monitor Card</h3>
+                <button onclick="toggleModal(false)" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-400 hover:text-slate-600 dark:text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            
+            <form id="custom-reminder-form" onsubmit="handleFormSubmission(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Activity Tracking Name</label>
+                    <input id="modal-task-name" type="text" required placeholder="e.g., Eye Drops Routine" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-800 dark:text-slate-100">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Frequency Interval</label>
+                        <input id="modal-interval" type="text" required placeholder="e.g., Every 4 Hours" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-800 dark:text-slate-100">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Target Context Time</label>
+                        <input id="modal-target-time" type="time" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-800 dark:text-slate-100">
+                    </div>
+                </div>
+                <div class="pt-2 flex justify-end gap-3">
+                    <button type="button" onclick="toggleModal(false)" class="px-4 py-2 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg">Cancel Action</button>
+                    <button type="submit" class="px-5 py-2 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold rounded-lg shadow-md shadow-emerald-500/10">Deploy Monitor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-900 py-8 px-6 text-center text-xs text-slate-400 space-y-1 mt-24">
+        <p class="font-semibold text-slate-500 dark:text-slate-400">Project Theme: Health and Hygiene Awareness</p>
+        <p>Smart Health Reminder System Application Interface Concept &copy; 2026. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // 1. Audio Mapping Config & Toast Trigger Engine
+        const AUDIO_CONTEXT_FREQ = [261.63, 329.63, 392.00, 523.25]; // Friendly medical arpeggio chords C-E-G-C
+        function playChimeEffect() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                AUDIO_CONTEXT_FREQ.forEach((freq, index) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + (index * 0.08));
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime + (index * 0.08));
+                    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + (index * 0.08) + 0.4);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + (index * 0.08));
+                    osc.stop(ctx.currentTime + (index * 0.08) + 0.4);
+                });
+            } catch (e) { console.log("Audio contexts pending interaction restrictions:", e); }
+        }
+
+        function triggerToast(title, body) {
+            playChimeEffect();
+            const wrapper = document.getElementById('toast-wrapper');
+            const element = document.createElement('div');
+            element.className = "glass pointer-events-auto shadow-xl border-l-4 border-l-emerald-500 p-4 rounded-xl flex items-start gap-3 transition-all duration-300 transform translate-y-4 opacity-0";
+            element.innerHTML = `
+                <div class="text-emerald-500 pt-0.5"><i data-lucide="info" class="w-4 h-4"></i></div>
+                <div class="flex-1">
+                    <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100">${title}</h4>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">${body}</p>
+                </div>
+                <button onclick="this.parentElement.remove()" class="text-slate-300 hover:text-slate-500"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+            `;
+            wrapper.appendChild(element);
+            lucide.createIcons();
+            setTimeout(() => {
+                element.classList.remove('translate-y-4', 'opacity-0');
+            }, 50);
+            setTimeout(() => {
+                element.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => { element.remove(); }, 300);
+            }, 6000);
+        }
+
+        function toggleCardAlert(checkbox, engineName) {
+            if(checkbox.checked) {
+                triggerToast("Monitor Status Enabled", `${engineName} alerts are actively running.`);
+            } else {
+                triggerToast("Monitor Status Suspended", `${engineName} notifications muted temporarily.`);
+            }
+        }
+
+        // 2. English To Telugu Health Phrases Translation Dictionary Database 
+        const HealthDictionary = {
+            "drink 8 glasses of water daily": "రోజుకు 8 గ్లాసుల నీరు త్రాగాలి",
+            "wash your hands with soap for 20 seconds": "కనీసం 20 సెకన్ల పాటు మీ చేతులను సబ్బుతో శుభ్రంగా కడగాలి",
+            "take this medicine after food": "ఈ మందును భోజనం చేసిన తర్వాత వేసుకోవాలి",
+            "take this medicine before food": "ఈ మందును భోజనానికి ముందు తీసుకోవాలి",
+            "clean your hands regularly": "మీ చేతులను క్రమం తప్పకుండా శుభ్రం చేసుకోండి",
+            "do not touch your eyes, nose, or mouth": "మీ కళ్ళు, ముక్కు లేదా నోటిని తాకవద్దు",
+            "wear a mask in crowded spaces": "జనసమర్థం ఉన్న ప్రదేశాలలో మాస్క్ ధరించండి",
+            "consult a doctor if fever increases": "జ్వరం ఎక్కువగా ఉంటే వైద్యుడిని సంప్రదించండి",
+            "take a deep breath and stretch": "లోతుగా శ్వాస తీసుకోండి మరియు శరీరాన్ని సాగదీయండి",
+            "maintain safe physical distance": "సురక్షితమైన శారీరక దూరాన్ని పాటించండి",
+            "boil drinking water properly": "త్రాగునీటిని సరిగ్గా మరిగించి వాడుకోండి",
+            "keep your surroundings clean": "మీ పరిసరాలను పరిశుభ్రంగా ఉంచుకోండి",
+            "eat fresh fruits and vegetables": "తాజా పండ్లు మరియు కూరగాయలు తినండి",
+            "avoid eating uncovered street food": "మూత లేని వీధి ఆహారాన్ని తినడం మానుకోండి",
+            "sleep at least 7-8 hours daily": "రోజుకు కనీసం 7-8 గంటలు నిద్రపోండి"
+        };
+
+        function translateText() {
+            const val = document.getElementById('english-input').value.trim().toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"");
+            const outputBox = document.getElementById('telugu-output');
+            
+            if(!val) {
+                outputBox.innerText = "పైన టెక్స్ట్ టైప్ చేయండి లేదా ప్రీసెట్‌ని ఎంచుకోండి...";
+                return;
+            }
+            // Direct dictionary scan evaluation lookup
+            if(HealthDictionary[val]) {
+                outputBox.innerText = HealthDictionary[val];
+            } else {
+                // Fallback smart lookalike partial fuzzy dictionary pattern checking
+                let patternFound = false;
+                for (let key in HealthDictionary) {
+                    if (key.includes(val) || val.includes(key)) {
+                        outputBox.innerText = HealthDictionary[key];
+                        patternFound = true;
+                        break;
+                    }
+                }
+                if(!patternFound) {
+                    outputBox.innerText = "📝 [నిఘంటువు సరిపోలలేదు] సూచన: పక్కన ఉన్న ఆటోమేటిక్ హెల్త్ ప్రీసెట్ ఆప్షన్లలో ఒకదాన్ని ఎంచుకోండి.";
+                }
+            }
+        }
+
+        function applyPreset(phrase) {
+            document.getElementById('english-input').value = phrase;
+            translateText();
+            triggerToast('Translation Synced', 'Preset instruction contextual map applied.');
+        }
+
+        function clearTranslator() {
+            document.getElementById('english-input').value = "";
+            translateText();
+        }
+
+        function copyTranslation() {
+            const text = document.getElementById('telugu-output').innerText;
+            navigator.clipboard.writeText(text);
+            triggerToast('System Clipboard', 'Telugu healthcare instruction string successfully copied.');
+        }
+
+        // 3. Water Metric State Machine Data Logging Logic
+        let currentWater = 1.2;
+        const targetWater = 3.0;
+        function drinkWater() {
+            if(currentWater >= targetWater) {
+                triggerToast('Optimal Hydration Achieved', 'You have hit your ceiling baseline limit target parameter today.');
+                return;
+            }
+            currentWater = parseFloat((currentWater + 0.25).toFixed(2));
+            if(currentWater > targetWater) currentWater = targetWater;
+            
+            const pct = Math.round((currentWater / targetWater) * 100);
+            document.getElementById('water-progress-text').innerText = `${currentWater} Liters / ${targetWater}L`;
+            document.getElementById('water-percent').innerText = `${pct}%`;
+            document.getElementById('water-bar').style.width = `${pct}%`;
+            triggerToast('Fluid Metrics Updated', 'Logged 250ml water intake seamlessly.');
+        }
+
+        // 4. WHO Handwashing Interactive Countdown Timer Engine Thread Execution 
+        let handwashIntervalId = null;
+        let isCounting = false;
+        function startHandwashCountdown() {
+            if (isCounting) return;
+            isCounting = true;
+            let counter = 20;
+            const textDisplay = document.getElementById('handwash-timer');
+            const statusDisplay = document.getElementById('handwash-status');
+            const button = document.getElementById('handwash-btn');
+            
+            button.disabled = true;
+            button.classList.add('opacity-50', 'cursor-not-allowed');
+            statusDisplay.innerText = "Applying soap cleanser...";
+            statusDisplay.className = "text-[10px] text-cyan-500 mt-1 uppercase tracking-widest font-bold animate-pulse";
+
+            handwashIntervalId = setInterval(() => {
+                counter--;
+                textDisplay.innerText = `${counter}s`;
+                
+                if(counter === 15) statusDisplay.innerText = "Scrubbing palm surfaces...";
+                if(counter === 10) statusDisplay.innerText = "Interlocking back digits...";
+                if(counter === 5)  statusDisplay.innerText = "Rinsing thoroughly clean...";
+
+                if(counter <= 0) {
+                    clearInterval(handwashIntervalId);
+                    textDisplay.innerText = "20s";
+                    statusDisplay.innerText = "Sanitize execution complete";
+                    statusDisplay.className = "text-[10px] text-emerald-500 mt-1 uppercase tracking-widest font-bold";
+                    button.disabled = false;
+                    button.classList.remove('opacity-50', 'cursor-not-allowed');
+                    isCounting = false;
+                    triggerToast('Hygiene Routine Confirmed', 'Handwashing complete! Microbe risk vector minimized successfully.');
+                }
+            }, 1000);
+        }
+
+        // 5. Custom Form Component Modals State Controllers
+        function toggleModal(show) {
+            const backdrop = document.getElementById('modal-backdrop');
+            const modal = backdrop.firstElementChild;
+            if(show) {
+                backdrop.classList.remove('hidden');
+                setTimeout(() => {
+                    backdrop.classList.remove('opacity-0');
+                    modal.classList.remove('scale-95');
+                }, 10);
+            } else {
+                backdrop.classList.add('opacity-0');
+                modal.classList.add('scale-95');
+                setTimeout(() => { backdrop.classList.add('hidden'); }, 300);
+            }
+        }
+
+        function handleFormSubmission(event) {
+            event.preventDefault();
+            const name = document.getElementById('modal-task-name').value;
+            const interval = document.getElementById('modal-interval').value;
+            const time = document.getElementById('modal-target-time').value;
+
+            // Formulate hours text target parsing
+            const formatTime = (timeStr) => {
+                let [h, m] = timeStr.split(':');
+                let ampm = h >= 12 ? 'PM' : 'AM';
+                h = h % 12 || 12;
+                return `${h}:${m} ${ampm}`;
+            };
+
+            const container = document.getElementById('custom-cards-container');
+            const card = document.createElement('div');
+            card.className = "bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col justify-between space-y-4 transform scale-95 opacity-0 transition-all duration-300";
+            card.innerHTML = `
+                <div class="flex justify-between items-start">
+                    <div class="p-3 bg-indigo-50 dark:bg-indigo-950 rounded-xl text-indigo-500"><i data-lucide="clock-alarm"></i></div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" checked onchange="toggleCardAlert(this, '${name}')" class="sr-only peer">
+                        <div class="w-9 h-5 bg-slate-200 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+                    </label>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg truncate">${name}</h3>
+                    <p class="text-xs text-slate-400 mb-1">Interval: ${interval}</p>
+                    <div class="inline-block mt-2 text-[10px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 px-2 py-1 rounded">
+                         Target Trigger: ${formatTime(time)}
+                    </div>
+                </div>
+                <button onclick="triggerToast('${name} Checklist Check', 'Simulating manual verification check for task execution routine.')" class="w-full py-2 bg-slate-50 hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-900/40 font-semibold rounded-xl text-xs transition">
+                    Test Trigger
+                </button>
+            `;
+            container.appendChild(card);
+            lucide.createIcons();
+            
+            // Handle closing sequences cleanly animations
+            toggleModal(false);
+            document.getElementById('custom-reminder-form').reset();
+            
+            setTimeout(() => {
+                card.classList.remove('scale-95', 'opacity-0');
+            }, 150);
+
+            triggerToast('Activity Routine Added', `Monitor established for ${name}.`);
+        }
+
+        // 6. Global Theme Dark Mode Engine Mechanics Configuration
+        function toggleDarkMode() {
+            const icon = document.getElementById('theme-icon');
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                icon.setAttribute('data-lucide', 'moon');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                icon.setAttribute('data-lucide', 'sun');
+            }
+            lucide.createIcons();
+        }
+
+        // Initialize elements safely upon loading metrics configuration triggers
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').setAttribute('data-lucide', 'sun');
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>
